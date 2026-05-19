@@ -4,18 +4,21 @@ all notable changes to prism. follows [keep a changelog](https://keepachangelog.
 
 ## [unreleased]
 
-### added (v0.1 prep, pending external publish)
-- `install.sh` — one-line installer that fetches SKILL.md from GitHub raw and places at `~/.claude/skills/prism/`
-- `index.html` — single-file landing page for prism.dashable.dev (no deps, OG meta, rainbow prism mark)
-- `examples/cast.txt` — static asciinema-style cast of a full run (until a recorded cast lands)
+## [0.1.0] — 2026-05-19 (public launch)
+
+### shipped
+- `install.sh` — one-line installer fetching SKILL.md from raw.githubusercontent.com → `~/.claude/skills/prism/`
+- `index.html` — single-file landing page (no deps, OG meta, rainbow prism mark) served at https://prism.dashable.dev
+- `examples/cast.txt` — static asciinema-style cast of a full run (recorded video lands in v0.2)
 - `.github/ISSUE_TEMPLATE/` — 5 issue templates (bug, mode-request, persona-request, template-request, research-source-request)
 - `.github/PULL_REQUEST_TEMPLATE.md` — PR checklist with style bar + MIT acknowledgement
+- public repo: https://github.com/sboghossian/prism (MIT, Discussions on, default branch main)
+- Cloudflare tunnel: https://prism.dashable.dev → local Python http.server on port 8731 via dashable-ctl manifest
 
-### pending external (next yalla)
-- `gh repo create sboghossian/prism --public`
-- `git push -u origin feat/prism-v0`
-- Cloudflare tunnel: prism.dashable.dev → local index.html + install.sh
-- Enable GitHub Discussions
+### verified
+- `curl -fsSL https://prism.dashable.dev/install.sh` returns 200 ✓
+- `curl -fsSL https://raw.githubusercontent.com/sboghossian/prism/main/SKILL.md` returns the SKILL.md ✓
+- launchd plist `dev.dashable.prism` loaded and KeepAlive ✓
 
 ## [0.0.1] — 2026-05-19
 
