@@ -1,0 +1,24 @@
+{
+  "$schema": "https://prism.dashable.dev/prismrc.schema.json",
+  "mode": "auto",
+  "persona": "direct",
+  "depth": "standard",
+  "qCount": 150,
+  "templatesDir": "./templates",
+  "outputDir": "./.prism",
+  "model": {
+    "research": "sonnet",
+    "questions": "opus",
+    "plan": "opus"
+  },
+  "research": {
+    "webQueries": 30,
+    "localQueries": 20,
+    "includeFailures": true
+  },
+  "personaPerPhase": {
+    "research": null,
+    "questions": null,
+    "plan": null
+  }
+}

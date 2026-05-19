@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.cursor/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Prism runtime (local user state, never committed)
+.prism/
+
+# Prism config overrides
+*.local.json
+.prismrc.local.json
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
