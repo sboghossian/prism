@@ -1,0 +1,92 @@
+$ /prism build me a tool that helps lawyers work faster --mode=app --tone=savage
+
+▸ prism v0.1 — refract the prompt before you build
+  mode: app | tone: savage | depth: standard (150 Qs)
+
+────────────────────────────────────────────────────────────────────────
+phase 1/5 — research                                       [50 queries]
+────────────────────────────────────────────────────────────────────────
+  ✓ web: 30 queries → 47 surfaced initiatives
+  ✓ local: 20 queries → 8 prior attempts in your vault
+  ✓ failure archive: 12 documented dead startups (ROSS, Atrium, DoNotPay…)
+
+  written to .prism/lawyers-faster/research.md
+
+────────────────────────────────────────────────────────────────────────
+phase 2/5 — skeleton                                     [30 baseline Qs]
+────────────────────────────────────────────────────────────────────────
+  ✓ 15 dimensions × 2 = 30 baseline questions generated
+
+────────────────────────────────────────────────────────────────────────
+phase 3/5 — fill                                              [150 total]
+────────────────────────────────────────────────────────────────────────
+  ✓ +40 app-mode-specific questions
+  ✓ +80 universal questions
+  ✓ 38 questions auto-flagged [research:strong]
+
+  written to .prism/lawyers-faster/questions.md
+
+────────────────────────────────────────────────────────────────────────
+phase 4/5 — answer                            [1 question at a time, 150]
+────────────────────────────────────────────────────────────────────────
+
+  Q 1 / 150 — audience                          [research:strong] [savage]
+
+  Which exact lawyer opens this on Monday morning and uses it for
+  90 minutes? Don't give me a demographic. Give me a person who exists.
+
+  rec: A solo immigration lawyer in Beirut handling 40 active matters,
+       billing $150/hr, currently losing 6 hrs/week to drafting boilerplate.
+
+  > yes, but make it Dubai not Beirut — bigger ACV
+  ✓ recorded
+
+  Q 2 / 150 — problem-truth                     [research:strong] [savage]
+
+  Are these lawyers slow because of bad tools, or slow because billable
+  hours reward slowness? If the latter, your tool is fighting their
+  incentives. What's your answer?
+
+  rec: Fixed-fee work is the wedge. ~30% of MENA solo work is fixed-fee
+       (immigration filings, simple contracts, real-estate closings).
+       Start there; ignore hourly-billing segments for v1.
+
+  > yes
+  ✓ recorded
+
+  …  148 more questions  …
+
+  Q 150 / 150 — done-definition                                  [savage]
+
+  Three testable acceptance criteria that, if met, mean v0 is done.
+  Not "users love it." Concrete and measurable.
+
+  rec: (1) 10 paying solos signed up in 30 days at $99/mo
+       (2) Median time-to-first-draft <60 sec from prompt
+       (3) Zero UPL-related legal threats in 90 days
+
+  > yes
+  ✓ recorded
+
+  written to .prism/lawyers-faster/answers.md
+
+────────────────────────────────────────────────────────────────────────
+phase 5/5 — emit                                       [plan + prd + todo]
+────────────────────────────────────────────────────────────────────────
+  ✓ plan.md  → .prism/lawyers-faster/plan.md
+  ✓ prd.md   → .prism/lawyers-faster/prd.md
+  ✓ todo.md  → .prism/lawyers-faster/todo.md
+
+────────────────────────────────────────────────────────────────────────
+done.
+
+  150 questions answered. 12 known failures avoided. 1 plan survived.
+
+  recommended next step:
+
+  /yalla
+
+  (or /yalla yalla if you want to skip the criteria approval — your plan
+   is the criteria)
+
+────────────────────────────────────────────────────────────────────────

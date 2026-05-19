@@ -18,7 +18,7 @@ Phase 4/5 — Answering... [Q 1 of 150]
 >
 ```
 
-*A recorded asciinema cast of a full run lands with v0.1.*
+Full static cast: [`examples/cast.txt`](./examples/cast.txt). A recorded asciinema video lands with the public launch.
 
 ## Why this works
 

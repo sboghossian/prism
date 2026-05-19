@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>prism — refract the prompt before you build</title>
+<meta name="description" content="A Claude skill that refracts a fuzzy prompt through 50 research queries + 150 questions + 12 personas + 18 modes before you write a line of code." />
+<meta property="og:title" content="prism — refract the prompt before you build" />
+<meta property="og:description" content="Most AI builds fail at the prompt, not the model. Prism fixes that." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://prism.dashable.dev" />
+<style>
+  :root {
+    --fg: #0a0a0a;
+    --muted: #5a5a5a;
+    --bg: #fafaf7;
+    --line: #1a1a1a;
+    --hl: #ff5300;
+    --rainbow: linear-gradient(90deg,#ff5300 0%,#ffb800 20%,#1ec773 40%,#0099ff 60%,#5b3cff 80%,#d63cff 100%);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body { font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { margin-bottom: 48px; }
+  .mark { display: inline-block; font-weight: 700; letter-spacing: -0.02em; font-size: 22px; margin-bottom: 24px;
+          background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 42px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 8px; font-weight: 700; }
+  h1 .accent { color: var(--hl); }
+  .tagline { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin: 56px 0 16px; font-weight: 700; }
+  h3 { font-size: 16px; margin: 24px 0 8px; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  ul { padding-left: 20px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--hl); }
+  code, pre, .mono { font: 13px/1.5 "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+  pre { background: var(--line); color: #f4f4f4; padding: 16px 18px; border-radius: 6px; overflow-x: auto; margin: 0 0 16px; }
+  code { background: #ececea; padding: 1px 5px; border-radius: 3px; }
+  pre code { background: transparent; padding: 0; }
+  .demo { background: var(--line); color: #f4f4f4; padding: 20px 22px; border-radius: 8px; margin: 24px 0;
+          font: 13px/1.6 "SF Mono", "JetBrains Mono", Menlo, monospace; white-space: pre; overflow-x: auto; }
+  .demo .ok { color: #4ade80; }
+  .demo .dim { color: #888; }
+  .demo .q { color: #ffb800; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #d4d4cf; }
+  th { font-weight: 600; }
+  td.win { color: var(--hl); font-weight: 600; }
+  .cta { display: inline-block; background: var(--fg); color: var(--bg); padding: 12px 20px;
+         border-radius: 6px; text-decoration: none; font-weight: 600; margin-right: 8px; }
+  .cta:hover { background: var(--hl); color: white; }
+  .cta.ghost { background: transparent; color: var(--fg); border: 1px solid var(--fg); }
+  .cta.ghost:hover { background: var(--fg); color: var(--bg); }
+  .ctas { margin: 24px 0 8px; }
+  .footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid #d4d4cf; color: var(--muted); font-size: 14px; }
+  .rule { height: 4px; background: var(--rainbow); border-radius: 2px; margin: 48px 0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">▸ prism</div>
+  <h1>refract the prompt.<br/><span class="accent">then build.</span></h1>
+  <p class="tagline">Most AI builds fail at the prompt, not the model. Prism refracts one fuzzy prompt into 50 research findings, 150 specific questions, and one fully-scoped plan — so you ship the right thing, not the first thing.</p>
+  <div class="ctas">
+    <a class="cta" href="https://github.com/sboghossian/prism">star on github →</a>
+    <a class="cta ghost" href="#install">install</a>
+  </div>
+</header>
+
+<div class="demo"><span class="dim">$</span> /prism build a tool that helps lawyers work faster <span class="dim">--mode=app --tone=savage</span>
+
+<span class="ok">phase 1/5</span> researching <span class="dim">… 50 queries, 12 known failures surfaced ✓</span>
+<span class="ok">phase 2/5</span> skeleton    <span class="dim">… 30 Qs across 15 dimensions ✓</span>
+<span class="ok">phase 3/5</span> fill        <span class="dim">… 150 Qs total, 38 research-backed ✓</span>
+<span class="ok">phase 4/5</span> answering   <span class="dim">… [Q 1 of 150]</span>
+
+  <span class="q">"What number, measured weekly, will tell you this worked?
+   Be specific. 'Engagement' is not a number."</span>
+
+<span class="dim">&gt; _</span></div>
+
+<div class="rule"></div>
+
+<h2>why this works</h2>
+<ul>
+  <li><b>Saturation beats inspiration.</b> A scoped prompt outperforms a clever one.</li>
+  <li><b>Research-first kills generic answers.</b> When the model knows what's already been tried (and failed), it stops suggesting the obvious.</li>
+  <li><b>Pre-commitment is anchor-proof.</b> Decisions made under questioning, before code, don't drift.</li>
+  <li><b>One-at-a-time forces the thinking.</b> A 150-question form gets skimmed. 150 questions one at a time gets answered.</li>
+  <li><b>Personas drive shareability.</b> Same scope, twelve voices. <code>--tone=savage</code> outputs get screenshotted.</li>
+  <li><b>Templates compound.</b> Eight doc types ship. plan.md feeds prd.md feeds launch-plan.md.</li>
+  <li><b>It hands off, it doesn't lock in.</b> Prism scopes. <code>/yalla</code> ships. No coupling.</li>
+</ul>
+
+<h2>how it compares</h2>
+<table>
+  <thead>
+    <tr><th></th><th>naked prompt</th><th>/grill-me</th><th>fabric</th><th>/forkcast</th><th>Manus</th><th>prism</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Research first</td><td>—</td><td>—</td><td>—</td><td>—</td><td>partial</td><td class="win">50 queries</td></tr>
+    <tr><td>Question count</td><td>0</td><td>flex</td><td>template-bound</td><td>0</td><td>~20</td><td class="win">150</td></tr>
+    <tr><td>Personas</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="win">12 + freeform</td></tr>
+    <tr><td>Mode packs</td><td>—</td><td>—</td><td>~200</td><td>—</td><td>—</td><td class="win">18 modes</td></tr>
+    <tr><td>Templates</td><td>—</td><td>—</td><td>partial</td><td>—</td><td>partial</td><td class="win">8 doc types</td></tr>
+    <tr><td>Exit gate</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="win">/yalla handoff</td></tr>
+  </tbody>
+</table>
+
+<h2>twelve voices, one scope</h2>
+<p>Same question. Three personas. Twelve persona options ship out of the box; <code>--tone="&lt;anything&gt;"</code> accepts custom voice prompts.</p>
+
+<h3><code>--tone=direct</code> <span style="color:var(--muted);font-weight:400">— founder-direct (default)</span></h3>
+<pre><code>What number, measured weekly, will tell you this worked?</code></pre>
+
+<h3><code>--tone=savage</code> <span style="color:var(--muted);font-weight:400">— roast mode, receipts</span></h3>
+<pre><code>What's the number that proves this isn't another portfolio item
+nobody used? Be specific. "Engagement" is not a number.</code></pre>
+
+<h3><code>--tone=poet</code> <span style="color:var(--muted);font-weight:400">— aphoristic, lowercase</span></h3>
+<pre><code>what would you measure on the worst day, when no one's watching,
+to know it mattered</code></pre>
+
+<h2 id="install">install</h2>
+<pre><code>curl -fsSL https://prism.dashable.dev/install.sh | bash</code></pre>
+<p>Then in Claude Code:</p>
+<pre><code>/prism build me a tool that helps lawyers work faster --mode=app --tone=savage</code></pre>
+<p>Standalone CLI (<code>pipx install prism-cli</code>) ships in v0.2. <a href="https://github.com/sboghossian/prism/blob/main/ROADMAP.md">roadmap →</a></p>
+
+<h2>one prompt → many builds → pick yours</h2>
+<p><b>Input:</b> <i>"build something that helps lawyers work faster"</i></p>
+<ul>
+  <li><code>app</code> — vertical drafting workspace, MENA-first</li>
+  <li><code>mobile</code> — voice-first hearing-prep companion</li>
+  <li><code>library</code> — open-source matter-journal skill set</li>
+  <li><code>landing</code> — comparison site for legal AI tools</li>
+  <li><code>business</code> — billable-hour-recovery audit-as-a-service</li>
+  <li><code>essay</code> — long-form "why legal tech keeps failing in MENA"</li>
+  <li><code>talk</code> — 18-minute "the ambiguity index"</li>
+  <li><code>course</code> — 4-week curriculum on prompt design for lawyers</li>
+  <li><code>event</code> — half-day hackathon, 50 lawyers × 10 Claude skills</li>
+  <li><code>campaign</code> — 30-day LinkedIn series, one statute audited per day</li>
+</ul>
+<p style="color:var(--muted)">The right answer is the one you survive 150 questions defending.</p>
+
+<div class="footer">
+  MIT licensed. Built by <a href="https://stephane.dashable.dev">Stephane Boghossian</a>, Head of Growth at <a href="https://haqq.ai">HAQQ Legal AI</a>. Repo: <a href="https://github.com/sboghossian/prism">sboghossian/prism</a>. Issues: <a href="https://github.com/sboghossian/prism/issues">here</a>.
+</div>
+</main>
+</body>
+</html>
