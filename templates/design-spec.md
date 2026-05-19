@@ -1,7 +1,6 @@
 ---
 template: design-spec
 description: The aesthetic and interaction contract for a product or feature — feeling first, pixels second.
-used-by-modes: [design, build, plan]
 ---
 
 # Design Spec

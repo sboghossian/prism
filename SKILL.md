@@ -169,7 +169,7 @@ Full voice specs in `personas/<persona>.md`.
 }
 ```
 
-`depth`: `quick` (75 Qs) | `standard` (150 Qs) | `deep` (250 Qs).
+`depth`: `quick` (75 Qs) | `standard` (150 Qs — default, only fully-supported depth in v0) | `deep` (250 Qs — **reserved for v0.2**; split between mode-specific and universal Qs is not yet spec'd).
 
 ## State persistence
 

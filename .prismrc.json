@@ -8,7 +8,7 @@
   "outputDir": "./.prism",
   "model": {
     "research": "sonnet",
-    "questions": "opus",
+    "questions": "sonnet",
     "plan": "opus"
   },
   "research": {

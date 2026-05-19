@@ -1,7 +1,6 @@
 ---
 template: user-flow
 description: Maps the path a user takes through a feature — from where they arrive to the moment they succeed or quit.
-used-by-modes: [design, build, product]
 ---
 
 # User Flow

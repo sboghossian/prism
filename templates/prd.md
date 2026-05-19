@@ -1,7 +1,6 @@
 ---
 template: prd
 description: Defines what a product feature is, who it's for, and how you'll know it worked.
-used-by-modes: [product, build, plan]
 ---
 
 # Product Requirements Doc

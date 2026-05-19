@@ -18,7 +18,7 @@ Phase 4/5 — Answering... [Q 1 of 150]
 >
 ```
 
-[asciinema cast: 60s, full flow — placeholder]
+*A recorded asciinema cast of a full run lands with v0.1.*
 
 ## Why this works
 
@@ -32,14 +32,16 @@ Phase 4/5 — Answering... [Q 1 of 150]
 
 ## How it compares
 
-| | naked prompt | `/grill-me` | `/forkcast` | Manus | **prism** |
-|---|---|---|---|---|---|
-| Research first | — | — | — | partial | **50 queries** |
-| Question count | 0 | flexible | 0 | ~20 | **150** |
-| Personas | — | — | — | — | **12 + freeform** |
-| Mode packs | — | — | — | — | **18 modes** |
-| Templates | — | — | — | partial | **8 doc types** |
-| Exit gate | — | — | — | — | **`/yalla` handoff** |
+| | naked prompt | `/grill-me` | `fabric` patterns | `/forkcast` | Manus | **prism** |
+|---|---|---|---|---|---|---|
+| Research first | — | — | — | — | partial | **50 queries** |
+| Question count | 0 | flexible | template-bound | 0 | ~20 | **150** |
+| Personas | — | — | — | — | — | **12 + freeform** |
+| Mode packs | — | — | ~200 patterns | — | — | **18 modes** |
+| Templates | — | — | partial | — | partial | **8 doc types** |
+| Exit gate | — | — | — | — | — | **`/yalla` handoff** |
+
+`fabric` is the closest peer — both ship reusable scoping artifacts. The difference is depth: fabric's patterns produce one prompt; prism's pipeline produces a plan answerable in 150 grounded questions, with a research phase, persona voice, and template emission. Use fabric when you know the question. Use prism when you don't.
 
 ## One prompt → many possibilities → pick yours
 
@@ -92,15 +94,24 @@ Fork, customize, contribute back via PR.
 
 ## Install
 
+> **v0 is manual install — `prism.dashable.dev` and the one-line installer go live with v0.1.**
+
 ```bash
-# Claude Code skill (primary)
-curl -fsSL https://prism.dashable.dev/install.sh | bash
+git clone https://github.com/sboghossian/prism ~/prism-src
+mkdir -p ~/.claude/skills/prism
+cp ~/prism-src/SKILL.md ~/.claude/skills/prism/
 ```
 
-Then:
+Then in Claude Code:
 
 ```
 /prism build me a tool that helps lawyers work faster --mode=app --tone=savage
+```
+
+Coming in v0.1:
+
+```bash
+curl -fsSL https://prism.dashable.dev/install.sh | bash
 ```
 
 Standalone CLI (`pipx install prism-cli`) ships in v0.2.
@@ -133,7 +144,7 @@ Standalone CLI (`pipx install prism-cli`) ships in v0.2.
 }
 ```
 
-`depth`: `quick` (75 Qs) | `standard` (150 Qs) | `deep` (250 Qs).
+`depth`: `quick` (75 Qs) | `standard` (150 Qs, default) | `deep` (250 Qs — reserved for v0.2).
 
 ## Quickstart (90 seconds)
 

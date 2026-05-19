@@ -1,7 +1,6 @@
 ---
 template: readme
 description: The public front door for a project — what it does, how to run it, and why it exists.
-used-by-modes: [build, launch, document]
 ---
 
 # README

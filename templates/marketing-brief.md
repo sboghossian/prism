@@ -1,7 +1,6 @@
 ---
 template: marketing-brief
 description: Aligns a campaign or content push around a single audience, a single insight, and a single ask.
-used-by-modes: [marketing, launch, growth]
 ---
 
 # Marketing Brief

@@ -1,7 +1,6 @@
 ---
 template: technical-architecture
 description: The structural contract for a system — what's authoritative, how data moves, and what breaks first.
-used-by-modes: [build, architect, review]
 ---
 
 # Technical Architecture

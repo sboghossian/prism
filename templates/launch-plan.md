@@ -1,7 +1,6 @@
 ---
 template: launch-plan
 description: A day-by-day, hour-by-hour checklist for shipping something publicly — with a built-in kill switch.
-used-by-modes: [launch, marketing, growth]
 ---
 
 # Launch Plan

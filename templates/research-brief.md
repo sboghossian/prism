@@ -1,7 +1,6 @@
 ---
 template: research-brief
 description: Scopes a research task so the output is a decision, not a summary.
-used-by-modes: [research, plan, strategy]
 ---
 
 # Research Brief
